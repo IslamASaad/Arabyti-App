@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="css/style.css">
+  <title>عربيتي - تحديث العداد</title>
+</head>
+<body>
+
+  <h1>📏 تحديث العداد</h1>
+
+  <div id="carInfo"></div>
+
+  <hr>
+
+  <form id="mileageForm">
+    <label>العداد الجديد (كم):</label><br>
+    <input type="number" id="newMileage" required>
+    <br><br>
+
+    <button type="submit">تحديث</button>
+  </form>
+
+  <p id="message"></p>
+  <!-- scripts -->
+<script src="js/dev.js"></script>
+<script>
+window.APP_READY = false;
+</script>
+
+<script src="js/data.js"></script>
+<script src="js/mileage.js"></script>
+
+<!-- 👑 STARTUP NAVBAR -->
+<div class="bottom-nav">
+  <a href="index.html" class="nav-item">🏠<span>الرئيسية</span></a>
+  <a href="maintenance.html" class="nav-item">🔧<span>الصيانة</span></a>
+  <a href="fuel.html" class="nav-item" id="fuelNav">⛽<span>البنزين</span></a>
+  <a href="select-car.html" class="nav-item">🚗<span>عربياتي</span></a>
+</div>
+
+</body>
+</html>

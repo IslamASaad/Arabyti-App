@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="css/style.css">
+  <title>إعداد التطبيق - عربيتي</title>
+</head>
+<body>
+
+  <h1>مرحبا بيك في عربيتي 🚗</h1>
+  <p>خلينا نبدأ بإعداد العربية</p>
+
+  <form id="setupForm">
+
+    <label>ماركة العربية:</label><br>
+    <input type="text" id="brand" placeholder="مثال: تويوتا" required>
+    <br><br>
+
+    <label>موديل العربية:</label><br>
+    <input type="text" id="model" placeholder="مثال: كورولا" required>
+    <br><br>
+
+    <label>سنة الصنع:</label><br>
+    <input type="number" id="year" placeholder="مثال: 2018" required>
+    <br><br>
+
+    <label>قراءة العداد الحالية (كم):</label><br>
+    <input type="number" id="mileage" placeholder="مثال: 85000" required>
+    <br><br>
+
+    <button type="submit">ابدأ استخدام التطبيق</button>
+
+  </form>
+<script src="js/dev.js"></script>
+<script>
+window.APP_READY = false;
+</script>
+
+<script type="module" src="js/firebase.js"></script>
+<script type="module" src="js/plan.js"></script>
+<script src="js/data.js"></script>
+<script type="module" src="js/setup.js"></script>
+<script type="module" src="js/sync.js"></script>
+
+</body>
+</html>

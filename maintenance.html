@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="css/style.css">
+  <title>عربيتي - الصيانات</title>
+</head>
+<body>
+<div class="page-header">
+  <h2>📊 إدارة الصيانات</h2>
+  <p>إضافة ومتابعة جميع صيانات العربية</p>
+</div>
+<button id="maintenanceStatusBtn"
+        class="maintenance-status-btn"
+        onclick="window.location.href='maintenance-status.html'">
+
+  📊 عرض حالة الصيانة
+
+</button>
+<div class="card">
+  <h3>إضافة صيانة جديدة</h3>
+  <form id="maintenanceForm">
+<label for="type">نوع الصيانة:</label>
+<br>
+<select id="type">...</select>
+  <h4>العمر الافتراضي</h4>
+<label for="customIntervalKm">بالكيلومتر:</label>
+<br>
+<input id="customIntervalKm">
+  <br><br>
+  <label>
+    بالشهور:
+    <br>
+<input type="number" id="customIntervalMonths" placeholder="مثال: 6">
+</label>
+<br><br>
+<label for="mileage">العداد وقت الصيانة:
+<input type="number" id="mileage" placeholder="العداد وقت الصيانة" required>
+</label>
+<br><br>
+<input type="date" id="date" required>
+<br><br>
+<button type="submit">🔧 إضافة الصيانة</button>
+  </form>
+</div>
+  <hr>
+<div class="card">
+  <h3>سجل الصيانات</h3>
+  <div id="maintenanceList"></div>
+</div>
+  <!-- scripts -->
+<script src="js/dev.js"></script>
+<script>
+window.APP_READY = false;
+</script>
+
+<script type="module" src="js/firebase.js"></script>
+<script type="module" src="js/plan.js"></script>
+<script src="js/data.js"></script>
+<script src="js/maintenance.js"></script>
+
+<!-- 👑 STARTUP NAVBAR -->
+<div class="bottom-nav">
+
+  <a href="index.html" class="nav-item">🏠<span>الرئيسية</span></a>
+  <a href="mileage.html" class="nav-item">📏<span>العداد</span></a>
+  <a href="fuel.html" class="nav-item" id="fuelNav">⛽<span>البنزين</span></a>
+  <a href="select-car.html" class="nav-item">🚗<span>عربياتي</span></a>
+</div>
+
+</body>
+</html>

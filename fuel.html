@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="css/style.css">
+<title>استهلاك البنزين</title>
+</head>
+<body>
+<h3>⚙️ سعر لتر البنزين</h3>
+<input type="number" id="fuelPrice" placeholder="مثال: 13.75">
+<br>
+<button id="saveFuelPrice">حفظ السعر</button>
+<hr>
+<h3>⛽ إضافة تموين</h3>
+<form id="fuelForm">
+<label>قراءة العداد الحالية:</label><br>
+<input type="number" id="fuelMileage" required><br><br>
+<label>حطيت بنزين بكام جنيه:</label><br>
+<input type="number" id="fuelAmount" required><br><br>
+<button type="submit">إضافة التموين</button>
+</form>
+<hr>
+<h3>📊 احصائيات الاستهلاك</h3>
+<div id="fuelStats"></div>
+<hr>
+<h3>📊 سجل التموين</h3>
+<div id="fuelHistory"></div>
+<!-- NAVBAR -->
+<div class="bottom-nav">
+  <a href="index.html" class="nav-item">🏠<span>الرئيسية</span></a>
+  <a href="maintenance.html" class="nav-item">🔧<span>الصيانة</span></a>
+  <a href="mileage.html" class="nav-item">📏<span>العداد</span></a>
+  <a href="select-car.html" class="nav-item">🚗<span>عربياتي</span></a>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/fuel.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="css/style.css">
+
+  <title>تسجيل الدخول</title>
+</head>
+<body>
+
+  <button id="langToggle">🌐 English</button>
+
+  <h1 id="loginTitle">تسجيل الدخول</h1>
+
+  <label id="emailLabel">البريد الإلكتروني</label>
+  <br>
+  <input id="email" type="email" />
+  <br>
+  <label id="passwordLabel">كلمة المرور</label>
+  <br>
+  <input id="password" type="password" />
+  <br>
+  <button id="signupBtn">إنشاء حساب</button>
+  <button id="loginBtn">دخول</button>
+  <button id="googleBtn">الدخول بحساب Google</button>
+
+
+  <!-- 🔥 المهم -->
+
+<script type="module">
+import {
+  loginWithEmail,
+  loginWithGoogle
+} from "./js/auth.js";
+
+import { auth } from "./js/firebase.js";
+
+import { onAuthStateChanged } from
+"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+const email = document.getElementById("email");
+const password = document.getElementById("password");
+
+document.getElementById("loginBtn").onclick = async () => {
+
+  const emailVal = email.value.trim();
+  const passVal = password.value.trim();
+
+  if (!emailVal || !passVal) {
+    alert("اكتب الايميل والباسورد");
+    return;
+  }
+
+  try {
+    await loginWithEmail(emailVal, passVal);
+    window.location.href = "index.html";
+  } catch (e) {
+    alert("فشل تسجيل الدخول");
+    console.error(e);
+  }
+};
+
+  document.getElementById("googleBtn").onclick = async () => {
+    await loginWithGoogle();
+  };
+
+  // ✅ ده الجزء المهم
+  onAuthStateChanged(auth, (user) => {
+    if (user) {
+      // سيب guard يقرر setup ولا index
+      window.location.href = "index.html";
+    }
+  });
+  import "./js/auth-controller.js";
+  console.log("AUTH CONTROLLER LOADED");
+  import { signupWithEmail } from "./js/auth-controller.js";
+
+document.getElementById("signupBtn").onclick = async () => {
+
+  const email = document.getElementById("email").value.trim();
+  const pass = document.getElementById("password").value.trim();
+
+  if (!email || !pass) {
+    alert("اكتب ايميل وباسورد");
+    return;
+  }
+
+  try {
+    await signupWithEmail(email, pass);
+    alert("تم إنشاء الحساب 🔥");
+    window.location.href = "index.html";
+  } catch (e) {
+    alert("الايميل مستخدم بالفعل أو الباسورد ضعيف");
+    console.log(e);
+  }
+};
+
+</script>
+<script src="js/dev.js"></script>
+<script>
+window.APP_READY = false;
+</script>
+
+<script type="module" src="js/firebase.js"></script>
+<script type="module" src="js/plan.js"></script>
+<script type="module" src="js/auth.js"></script>
+ 
+</body>
+</html>
